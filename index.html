@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ポケチップ｜スマホでポーカーのチップ管理・カード配布ができる無料Webアプリ</title>
 <meta name="description" content="ポケチップは、仲間内のポーカーをスマホだけで進行できる無料のチップ管理・カード配布Webアプリ。持ち点（ゲーム内の点数）の管理、カード配布、役の自動判定、収支表までブラウザで完結します。アプリのインストール不要。現金や金銭のやり取りは一切扱いません。">
 <!-- 2026-09-03: 本アプリは検索インデックスの対象外とする（robots.txt の Disallow は使わない） -->
@@ -46,7 +46,7 @@
     <div class="card-box">
       <h2>ルームに参加</h2>
       <div class="row">
-        <input id="joinCode" maxlength="80" placeholder="コード（例: AB12）or 招待URL" autocomplete="off" style="text-transform:uppercase">
+        <input id="joinCode" maxlength="80" inputmode="text" autocapitalize="characters" enterkeyhint="go" placeholder="コード（例: AB12）or 招待URL" autocomplete="off" style="text-transform:uppercase">
         <button id="btnJoin" class="primary">参加</button>
       </div>
       <label>バイイン（持ち点）※必須</label>
