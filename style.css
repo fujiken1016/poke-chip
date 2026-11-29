@@ -46,7 +46,7 @@ input[type="number"], input[type="text"], input:not([type]) { font-size: 16px; }
 /* 縦が短い端末（iPhone SE等）ではフッターと文字を少し詰める */
 @media (max-height: 700px) {
   header { padding: 6px 10px; }
-  #playersHead { padding: 4px 14px 0; font-size: 10px; }
+  #playersHead { padding: 4px 14px 0; font-size: 12px; }
   footer { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
   .act { padding: 13px 4px; font-size: 14px; }
   #turnBanner { font-size: 14px; padding: 2px 0 0; }
@@ -54,22 +54,24 @@ input[type="number"], input[type="text"], input:not([type]) { font-size: 16px; }
 }
 /* 縦が短い/幅が狭い端末では席を縮小（プレートがチップ・中央表示に被らないように） */
 @media (max-height: 760px), (max-width: 380px) {
-  #seats .tseat { width: 76px; }
+  #seats .tseat { width: 84px; }
+  #seats .plmini.pl-zero { display: none; }
+  #seats .blindbadge { left: 0; top: 14px; font-size: 10.5px; }
   #seats .avatar { width: 33px; height: 33px; font-size: 18px; margin-bottom: -7px; }
-  #seats .plate { min-width: 64px; padding: 5px 5px 3px; border-radius: 10px; }
-  #seats .plate .pnm { font-size: 9px; }
-  #seats .plate .pstk { font-size: 10.5px; }
-  #seats .plate .plmini { font-size: 8px; }
-  #seats .bet-bubble { font-size: 10px; padding: 1px 6px 1px 4px; }
+  #seats .plate { min-width: 72px; padding: 5px 5px 3px; border-radius: 10px; }
+  #seats .plate .pnm { font-size: 11px; }
+  #seats .plate .pstk { font-size: 12px; }
+  #seats .plate .plmini { font-size: 10px; }
+  #seats .bet-bubble { font-size: 11.5px; padding: 1px 6px 1px 4px; }
   #seats .chipicon { width: 9px; height: 9px; }
   #seats .tcards .pcard.small { width: 21px; height: 29px; }
   #seats .tcards .pcard.small .crank { font-size: 13px; }
   #seats .tcards .pcard.small .csuit { font-size: 7px; }
   #seats .tcards.mine .pcard.small { width: 36px; height: 50px; }
   #seats .tcards.mine .pcard.small .crank { font-size: 23px; }
-  #seats .tseat .tag { font-size: 8.5px; padding: 1px 7px; }
-  #seats .handrank { font-size: 8.5px; padding: 1px 7px; }
-  #seats .saybubble { font-size: 11px; padding: 4px 11px; top: -84px; }
+  #seats .tseat .tag { font-size: 10.5px; padding: 1px 7px; }
+  #seats .handrank { font-size: 10.5px; padding: 1px 7px; }
+  #seats .saybubble { font-size: 12px; padding: 4px 11px; top: -84px; }
   #felt .cards .pcard { width: 34px; height: 47px; }
   #felt .cards .pcard .crank { font-size: 22px; }
   .slot { width: 34px; height: 47px; }
@@ -170,7 +172,7 @@ header {
 
 #playersHead {
   display: flex; justify-content: space-between; align-items: center; padding: 8px 16px 0;
-  font-size: 11px; color: var(--dim); font-weight: 800; font-style: italic; letter-spacing: 2px;
+  font-size: 12px; color: var(--dim); font-weight: 800; font-style: italic; letter-spacing: 2px;
 }
 /* ディーラー用クイック「次のハンドを配る」バー（ヘッダー直下・全幅・フロー配置）。
    表示中は #table.qd 側でテーブル高さを縮めて総高さを保つ */
@@ -224,10 +226,10 @@ header {
 #felt > * { position: relative; z-index: 1; }
 #feltInfo {
   position: absolute; left: 0; right: 0; top: 26%;
-  font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
   color: rgba(255, 255, 255, .4);
 }
-#phaseLabel { font-size: 10px; color: var(--neon); letter-spacing: 3px; font-weight: 800; font-style: italic; text-transform: uppercase; opacity: .9; }
+#phaseLabel { font-size: 11px; color: var(--neon); letter-spacing: 3px; font-weight: 800; font-style: italic; text-transform: uppercase; opacity: .9; }
 #potLine {
   font-size: 12px; color: var(--navy);
   background: #fff; border-radius: 999px; padding: 2px 12px; margin: 3px 0 8px;
@@ -304,7 +306,7 @@ header {
 #board:has(.board-row) { flex-direction: column; align-items: center; gap: 2px; }
 .board-row { display: flex; align-items: center; gap: 3px; justify-content: center; opacity: .72; margin: 1px 0; }
 .board-row.active { opacity: 1; }
-.run-label { font-size: 9px; font-weight: 900; font-style: italic; color: rgba(255, 255, 255, .8); width: 32px; text-align: right; margin-right: 3px; letter-spacing: 1px; }
+.run-label { font-size: 11px; font-weight: 900; font-style: italic; color: rgba(255, 255, 255, .8); width: 32px; text-align: right; margin-right: 3px; letter-spacing: 1px; }
 #felt .board-row .pcard { width: 28px; height: 39px; border-radius: 4px; }
 #felt .board-row .pcard .crank { font-size: 17px; }
 #felt .board-row .pcard .csuit { font-size: 8px; }
@@ -327,19 +329,21 @@ header {
   z-index: 3; /* ベットチップより常に手前（手札が隠れないように） */
 }
 /* 多人数（7人以上）はプレート・アバターを縮小して被りを防ぐ */
-#seats.compact .tseat { width: 74px; }
+#seats.compact .tseat { width: 84px; }
+#seats.compact .plmini.pl-zero { display: none; }
+#seats.compact .blindbadge { left: 0; top: 14px; font-size: 10.5px; }
 #seats.compact .avatar { width: 32px; height: 32px; font-size: 17px; border-width: 2px; }
-#seats.compact .plate { min-width: 62px; padding: 5px 5px 3px; }
-#seats.compact .plate .pnm { font-size: 9px; }
-#seats.compact .plate .pstk { font-size: 10.5px; }
-#seats.compact .bet-bubble { font-size: 10px; padding: 1px 6px 1px 4px; }
+#seats.compact .plate { min-width: 72px; padding: 5px 5px 3px; }
+#seats.compact .plate .pnm { font-size: 11px; }
+#seats.compact .plate .pstk { font-size: 12px; }
+#seats.compact .bet-bubble { font-size: 11.5px; padding: 1px 6px 1px 4px; }
 #seats.compact .tcards .pcard.small { width: 20px; height: 28px; }
 #seats.compact .tcards .pcard.small .crank { font-size: 12px; }
 /* 自分の手札は多人数でも必ず大きく読めるサイズを保つ */
 #seats.compact .tcards.mine .pcard.small { width: 40px; height: 55px; border-radius: 7px; }
 #seats.compact .tcards.mine .pcard.small .crank { font-size: 26px; }
 #seats.compact .tcards.mine .pcard.small .csuit { font-size: 11px; }
-#seats.compact .tseat .tag { font-size: 8.5px; padding: 1px 7px; top: -26px; }
+#seats.compact .tseat .tag { font-size: 10.5px; padding: 1px 7px; top: -26px; }
 .tseat.folded { opacity: .45; filter: grayscale(.9); }
 .tseat.sitout { opacity: .4; }
 .tcards {
@@ -390,7 +394,7 @@ header {
 }
 .plate .pnm { font-size: 10.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
 .plate .pstk { font-size: 13px; font-weight: 900; font-style: italic; color: var(--gold); line-height: 1.25; white-space: nowrap; }
-.plate .plmini { font-size: 9px; margin-left: 3px; font-weight: 800; }
+.plate .plmini { font-size: 10px; margin-left: 3px; font-weight: 800; }
 .pl-plus { color: var(--green); }
 .pl-minus { color: var(--mag); }
 .plmini.pl-zero { color: #5a6ea6; }
@@ -400,7 +404,7 @@ header {
 }
 .eqv.lead { color: var(--gold); }
 .handrank {
-  margin-top: 3px; font-size: 9.5px; font-weight: 800; white-space: nowrap;
+  margin-top: 3px; font-size: 11px; font-weight: 800; white-space: nowrap;
   background: rgba(0, 0, 0, .6); color: var(--green);
   border-radius: 999px; padding: 1px 10px; position: relative; z-index: 1;
   box-shadow: 0 0 8px rgba(43, 255, 158, .25);
@@ -408,7 +412,7 @@ header {
 .hand-rank { font-size: 13px; font-weight: 800; color: var(--green); }
 .blindbadge {
   position: absolute; top: 24px; left: -11px; z-index: 2;
-  font-size: 9px; font-weight: 900; font-style: italic; padding: 1px 6px; border-radius: 999px;
+  font-size: 11px; font-weight: 900; font-style: italic; padding: 1px 6px; border-radius: 999px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
 }
 .blindbadge.sb { background: var(--blue); color: #fff; }
@@ -418,7 +422,7 @@ header {
 .tseat:has(.tcards.mine) .tag { top: -92px; }
 .tseat .tag {
   position: absolute; top: -30px; left: 50%; transform: translateX(-50%); z-index: 7;
-  font-size: 10px; padding: 3px 12px; font-weight: 900; font-style: italic; letter-spacing: 1px;
+  font-size: 11px; padding: 3px 12px; font-weight: 900; font-style: italic; letter-spacing: 1px;
   border-radius: 999px; background: #3a4364; color: #cdd9f5; white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
   animation: tagpop .18s ease-out backwards;
@@ -437,7 +441,7 @@ header {
 /* どうする？吹き出し */
 .saybubble {
   position: absolute; top: -92px; left: 50%; transform: translateX(-50%); z-index: 7;
-  background: #fff; color: var(--navy); font-weight: 900; font-size: 12px;
+  background: #fff; color: var(--navy); font-weight: 900; font-size: 13px;
   padding: 5px 14px; border-radius: 16px; white-space: nowrap;
   box-shadow: 0 3px 10px rgba(0, 0, 0, .4), 0 0 14px rgba(0, 229, 255, .3);
   animation: tagpop .18s ease-out backwards;
@@ -462,7 +466,7 @@ header {
 /* ---------- ベットチップ・Dボタン ---------- */
 .bet-bubble {
   position: absolute; transform: translate(-50%, -50%);
-  font-size: 11.5px; font-weight: 900; color: var(--navy);
+  font-size: 12px; font-weight: 900; color: var(--navy);
   background: #fff; border-radius: 999px; padding: 2px 9px 2px 5px; white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0, 0, 0, .4), 0 0 10px rgba(0, 229, 255, .2);
   z-index: 1; /* 手札・プレートより後ろ */
@@ -478,7 +482,7 @@ header {
   position: absolute; transform: translate(-50%, -50%);
   width: 21px; height: 21px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 900; font-style: italic;
+  font-size: 12px; font-weight: 900; font-style: italic;
   background: radial-gradient(circle at 35% 30%, #ffe9a8, var(--gold));
   color: #6b4d00; box-shadow: 0 0 8px rgba(255, 201, 60, .7);
 }
@@ -498,11 +502,11 @@ header {
   margin: 4px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
   padding: 8px 14px; font-size: 14px;
 }
-.panel summary { cursor: pointer; color: var(--dim); font-size: 13px; font-weight: 800; letter-spacing: 1px; }
-#log { font-size: 12px; color: var(--dim); max-height: 160px; overflow-y: auto; margin-top: 6px; }
+.panel summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--dim); font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+#log { font-size: 13px; color: var(--dim); max-height: 160px; overflow-y: auto; margin-top: 6px; }
 #log div { padding: 1px 0; border-bottom: 1px dashed #1e2c55; }
 .dealer-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 2px; }
-.dealer-btns button { font-size: 13px; padding: 8px 14px; }
+.dealer-btns button { font-size: 13px; padding: 8px 14px; min-height: 44px; }
 .dealer-btns button.go { background: linear-gradient(150deg, var(--green), #0da05f); color: #04240f; box-shadow: 0 0 12px rgba(43, 255, 158, .35); border: none; }
 .dealer-btns button.warn { background: linear-gradient(150deg, #6e2440, #4a1a2e); }
 #dealerPlayers .dp-row { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-top: 1px dashed #1e2c55; font-size: 13px; flex-wrap: wrap; }
@@ -528,8 +532,8 @@ header {
 
 #ritPanel { border-color: var(--mag); box-shadow: 0 0 16px rgba(255, 46, 126, .25); }
 .rit-title { font-weight: 900; font-style: italic; color: var(--mag); font-size: 15px; }
-.rit-note { font-size: 12px; color: var(--dim); margin: 2px 0 6px; }
-.rit-status { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--dim); margin-top: 6px; }
+.rit-note { font-size: 13px; color: var(--dim); margin: 2px 0 6px; }
+.rit-status { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--dim); margin-top: 6px; }
 .rit-status .done { color: var(--green); font-weight: 700; }
 .rit-btns { display: flex; gap: 10px; margin-top: 8px; }
 .rit-btns button { flex: 1; font-size: 16px; padding: 12px 0; }
@@ -543,7 +547,7 @@ footer {
   backdrop-filter: blur(6px);
 }
 #myInfo { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-#myStackLine { font-size: 12px; color: var(--dim); letter-spacing: 1px; white-space: nowrap; flex: none; }
+#myStackLine { font-size: 13px; color: var(--dim); letter-spacing: 1px; white-space: nowrap; flex: none; }
 #myStackLine b { color: #fff; font-size: 18px; font-weight: 900; font-style: italic; }
 .hand-rank { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #turnBanner {
@@ -564,7 +568,7 @@ footer {
 .act:disabled { opacity: .3; box-shadow: none; }
 #raiseRow { margin-top: 8px; }
 .raise-quick { display: flex; gap: 7px; margin-bottom: 7px; }
-.raise-quick button { flex: 1; font-size: 12px; padding: 9px 2px; background: linear-gradient(150deg, #253a6e, #1b2a52); }
+.raise-quick button { flex: 1; font-size: 13px; padding: 9px 2px; background: linear-gradient(150deg, #253a6e, #1b2a52); }
 /* ベットスライダー */
 .raise-slider { width: 100%; margin: 4px 0 8px; -webkit-appearance: none; appearance: none; height: 22px; background: transparent; }
 .raise-slider::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--neon), var(--mag)); }
@@ -573,13 +577,13 @@ footer {
 .raise-slider::-moz-range-thumb { width: 20px; height: 20px; border: none; border-radius: 50%; background: #fff; cursor: pointer; }
 /* 事前アクション */
 #preActions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
-.pa-opt { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--dim); background: rgba(7, 11, 24, .5); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.pa-opt { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--dim); background: rgba(7, 11, 24, .5); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .pa-opt:has(input:checked) { border-color: var(--neon); color: var(--text); background: rgba(0, 229, 255, .1); }
 .pa-opt input { width: auto; }
 #btnShowCards, #btnUnsit { width: 100%; margin-top: 8px; }
 /* ハンド履歴 */
 #handHistory { margin-top: 6px; max-height: 220px; overflow-y: auto; }
-.hh-item { padding: 6px 0; border-bottom: 1px dashed #1e2c55; font-size: 12px; }
+.hh-item { padding: 6px 0; border-bottom: 1px dashed #1e2c55; font-size: 13px; }
 .hh-head { font-weight: 800; color: var(--neon); font-style: italic; }
 .hh-board { color: var(--gold); font-weight: 700; margin-left: 6px; }
 .hh-hands { color: var(--dim); font-size: 13px; margin: 2px 0; }
@@ -606,7 +610,7 @@ footer {
   font-size: 34px; font-weight: 900; font-style: italic; letter-spacing: 8px;
   color: var(--gold); text-shadow: 0 0 16px rgba(255, 201, 60, .6); margin: 6px 0 10px;
 }
-#inviteUrl { font-size: 12px; text-align: center; }
+#inviteUrl { font-size: 13px; text-align: center; }
 .im-btns { display: flex; gap: 8px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
 .im-note { font-size: 13px; color: var(--dim); margin-top: 10px; }
 
