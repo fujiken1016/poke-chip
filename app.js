@@ -1,3 +1,35 @@
+/* J924(K83) 共通 fx（トースト・シェイク）。tools/ui_fx/fx.js と同一 */
+/* J818(K83) window.fx.toast(msg,{err,silent,ms}) / window.fx.shake(el)。依存なし */
+(function () {
+  if (window.fx) return;
+  var box = null, msgEl = null, timer = null;
+  function mount() {
+    if (box) return;
+    box = document.createElement('div'); box.className = 'fx-toast'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
+    msgEl = document.createElement('span');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'fx-x'; x.textContent = '×'; x.setAttribute('aria-label', '閉じる');
+    x.addEventListener('click', hide);
+    box.appendChild(msgEl); box.appendChild(x); document.body.appendChild(box);
+  }
+  function hide() { clearTimeout(timer); if (box) box.classList.remove('on'); }
+  function toast(msg, o) {
+    o = o || {}; mount();
+    var long = !!o.long || String(msg).length > 22;
+    msgEl.textContent = msg;
+    box.className = 'fx-toast' + (o.err ? ' fx-err' : '') + (long ? ' long' : '');
+    if (o.silent) box.setAttribute('aria-hidden', 'true'); else box.removeAttribute('aria-hidden');
+    void box.offsetWidth; box.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(hide, o.ms || (long ? 5000 : 2200));
+  }
+  function shake(t) {
+    if (!t) return;
+    t.classList.remove('fx-shake'); void t.offsetWidth; t.classList.add('fx-shake', 'fx-bad'); t.setAttribute('aria-invalid', 'true');
+    setTimeout(function () { t.classList.remove('fx-shake'); }, 450);
+    setTimeout(function () { t.classList.remove('fx-bad'); t.removeAttribute('aria-invalid'); }, 2500);
+  }
+  window.fx = { toast: toast, shake: shake };
+})();
+
 // ポケチップ クライアント
 const $ = id => document.getElementById(id);
 let S = { code: null, pid: null, view: null, es: null };
@@ -307,8 +339,15 @@ function saveHist(code, data) {
 // ---------- 開催中ルーム一覧 ----------
 async function loadRooms() {
   const el = $('roomList');
+  // J924(K83) スケルトンスクリーン：一覧がまだ無い時だけ、0.12秒以上かかったら骨組みを1.4秒周期で流す（更新中の7秒ごとの再取得では出さない＝ちらつき防止）
+  const skelT = setTimeout(() => {
+    if (el.querySelector('.rl-row')) return;
+    el.setAttribute('aria-busy', 'true');
+    el.innerHTML = '<span class="fx-skel rl-skel"></span><span class="fx-skel rl-skel"></span>';
+  }, 120);
   try {
     const r = await fetch('/api/rooms').then(x => x.json());
+    clearTimeout(skelT); el.removeAttribute('aria-busy');
     const hist = getHist();
     if (!r.rooms.length) {
       el.innerHTML = '<div class="rl-empty">開催中のルームはありません。下から作成してください</div>';
@@ -335,6 +374,7 @@ async function loadRooms() {
       el.appendChild(row);
     });
   } catch {
+    clearTimeout(skelT); el.removeAttribute('aria-busy');
     el.innerHTML = '<div class="rl-empty">一覧を取得できませんでした</div>';
   }
 }
@@ -352,7 +392,12 @@ function leave(silent) {
   else loadRooms();
 }
 
-function showErr(id, msg) { $(id).textContent = msg; if (msg) setTimeout(() => { if ($(id).textContent === msg) $(id).textContent = ''; }, 4000); }
+// J924(K83) 入力ミス・失敗は「シェイク＋トースト」でも知らせる（欄が画面外でも気づける）。結果が出ない状態を作らない
+const ERR_TARGET = { joinErr: 'btnJoin', createErr: 'btnCreate' };
+function showErr(id, msg) {
+  $(id).textContent = msg;
+  if (msg) { window.fx.toast(msg, { err: true, long: true }); if (ERR_TARGET[id]) window.fx.shake($(ERR_TARGET[id])); }
+  if (msg) setTimeout(() => { if ($(id).textContent === msg) $(id).textContent = ''; }, 4000); }
 
 // ---------- カード描画 ----------
 const RANK = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
@@ -1115,6 +1160,7 @@ $('btnCopyUrl').onclick = async e => {
   try { await navigator.clipboard.writeText(inp.value); ok = true; } catch {}
   if (!ok) { try { ok = document.execCommand('copy'); } catch {} }
   e.target.textContent = ok ? '✓ コピーしました' : 'URLを長押しでコピーして';
+  window.fx.toast(ok ? '招待URLをコピーしました' : 'コピーできませんでした。URLを長押しでコピーしてください', { err: !ok, long: !ok });
   setTimeout(() => { e.target.textContent = 'URLをコピー'; }, 1800);
 };
 $('btnShare').onclick = () => {

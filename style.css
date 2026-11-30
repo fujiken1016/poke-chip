@@ -670,3 +670,26 @@ footer {
 .ic { display: inline-block; vertical-align: -4px; flex: none; }
 button .ic { vertical-align: middle; }
 .pot-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); vertical-align: -2px; }
+
+/* ---------- 症状3型（J924・K83）：トースト／シェイク／スケルトン＋動きを減らす設定 ---------- */
+/* J818(K83) トースト通知＋シェイク。トースト＝0.25秒で上から降りて2.2秒（長文は5秒＋×で閉じる）／シェイク＝0.4秒・左右に4往復。prefers-reduced-motion では動かさず静止表示 */
+.fx-toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));z-index:2147483000;display:flex;align-items:center;gap:4px;width:max-content;max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:#1f2933;color:#fff;font-size:16px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);transform:translate(-50%,calc(-100% - 24px));opacity:0;visibility:hidden;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s linear .25s}
+.fx-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s}
+.fx-toast.fx-err{background:#8a1c1c}
+.fx-toast .fx-x{display:none;flex:none;width:48px;height:48px;margin:-12px -16px -12px 0;border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.fx-toast.long .fx-x{display:block}
+@keyframes fx-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.fx-shake{animation:fx-shake .4s ease-in-out}
+.fx-bad{outline:2px solid #b3261e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fx-toast,.fx-toast.on{transition:none!important}.fx-shake{animation:none!important}}
+/* J818(K83) スケルトンスクリーン：読み込みに0.12秒以上かかる時だけ、結果欄に骨組みを1.4秒周期で流す。reduced-motion では動かさず薄い帯のまま */
+.fx-skel{display:block;height:1em;margin:.7em 0;border-radius:8px;background:linear-gradient(90deg,rgba(127,127,127,.18) 25%,rgba(127,127,127,.34) 37%,rgba(127,127,127,.18) 63%);background-size:400% 100%;animation:fx-shimmer 1.4s ease infinite}
+@keyframes fx-shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@media (prefers-reduced-motion:reduce){.fx-skel{animation:none!important}}
+
+.rl-skel { display: block; height: 56px; margin: 8px 0; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .cutin-band { animation: none !important; transform: skew(-12deg); }
+  .rl-skel { animation: none !important; }
+}
