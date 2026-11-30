@@ -51,7 +51,7 @@
       </div>
       <label>バイイン（持ち点）※必須</label>
       <input id="joinStack" type="number" inputmode="numeric" value="10000" required>
-      <label class="spec-check"><input type="checkbox" id="specChk"> 👁 観戦者として参加（バイイン不要・全ハンドとエクイティが見える）</label>
+      <label class="spec-check"><input type="checkbox" id="specChk"> 観戦者として参加（バイイン不要・全ハンドとエクイティが見える）</label>
       <p id="joinErr" class="err"></p>
     </div>
 
@@ -87,8 +87,8 @@
           <span><b>多い方を採用</b><small>一人でも多く希望すれば多い回数</small></span>
         </label>
       </div>
-      <label class="spec-check"><input type="checkbox" id="ruleRabbit"> 🐇 ラビット（降りた後に残りボードを見られる）</label>
-      <label class="spec-check"><input type="checkbox" id="ruleDeuce7"> 🎉 2-7ボーナス＆ボムポット（2-7で勝つと全員2.5bb→次はダブルボードのボムポット）</label>
+      <label class="spec-check"><input type="checkbox" id="ruleRabbit"> ラビット（降りた後に残りボードを見られる）</label>
+      <label class="spec-check"><input type="checkbox" id="ruleDeuce7"> 2-7ボーナス＆ボムポット（2-7で勝つと全員2.5bb→次はダブルボードのボムポット）</label>
       <button id="btnCreate" class="primary wide">ルーム作成</button>
       <p id="createErr" class="err"></p>
     </div>
@@ -97,7 +97,7 @@
       <h2 id="howtoTitle">遊び方は3ステップ</h2>
       <ol class="howto-list">
         <li><img src="/step1.webp" width="320" height="240" alt="チップの横に置かれたスマホのイラスト" loading="lazy" decoding="async"><div><b>1. ルームを作る</b><span>ディーラー役がブラインドと持ち点を決めてルーム作成。</span></div></li>
-        <li><img src="/step2.webp" width="320" height="240" alt="光の輪の上に並んだ4台のスマホのイラスト" loading="lazy" decoding="async"><div><b>2. 招待リンクを送る</b><span>🔗 ボタンのURLをLINEなどで共有。アプリのインストールは不要です。</span></div></li>
+        <li><img src="/step2.webp" width="320" height="240" alt="光の輪の上に並んだ4台のスマホのイラスト" loading="lazy" decoding="async"><div><b>2. 招待リンクを送る</b><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> ボタンのURLをLINEなどで共有。アプリのインストールは不要です。</span></div></li>
         <li><img src="/step3.webp" width="320" height="240" alt="フェルトの上のカードと積まれたチップのイラスト" loading="lazy" decoding="async"><div><b>3. 配って遊ぶ</b><span>カード配布・ポット計算・役の判定はアプリが自動で。</span></div></li>
       </ol>
       <p class="howto-note">画像はイメージ（AI生成のイラスト）です。</p>
@@ -116,9 +116,9 @@
       <div><span id="roomCode" class="code"></span><span id="myName" class="chip-label myname"></span><span id="blinds" class="chip-label"></span><span id="modeLabel" class="chip-label"></span></div>
     </div>
     <div class="hdr-right">
-      <button id="btnInvite" class="ghost small">🔗</button>
-      <button id="btnBgm" class="ghost small">🎵</button>
-      <button id="btnMute" class="ghost small">🔊</button>
+      <button id="btnInvite" class="ghost small" aria-label="招待リンク"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+      <button id="btnBgm" class="ghost small" aria-label="BGM"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+      <button id="btnMute" class="ghost small" aria-label="効果音"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
       <button id="btnLeave" class="ghost small">退出</button>
     </div>
   </header>
@@ -131,11 +131,11 @@
   <div id="tableWrap">
     <div id="felt">
       <div id="phaseLabel"></div>
-      <div id="potLine">🟡 <b id="potAmt">0</b></div>
+      <div id="potLine"><i class="pot-dot" aria-hidden="true"></i> <b id="potAmt">0</b></div>
       <div id="board" class="cards"></div>
       <div id="inviteHint" class="hidden">
         <div class="ih-code"></div>
-        <button id="btnInvite2" class="primary small">🔗 招待リンクをコピー</button>
+        <button id="btnInvite2" class="primary small"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> 招待リンクをコピー</button>
       </div>
       <div id="feltInfo"></div>
     </div>
@@ -151,26 +151,26 @@
 
   <!-- ディーラーパネル -->
   <details id="dealerPanel" class="panel hidden">
-    <summary>🎩 ディーラー操作</summary>
+    <summary>ディーラー操作</summary>
     <div id="dealerBtns" class="dealer-btns"></div>
     <div id="dealerPlayers"></div>
   </details>
 
   <!-- 収支（全員に見える・初期展開） -->
   <details class="panel" open>
-    <summary>💰 収支（全員に公開）</summary>
+    <summary>収支（全員に公開）</summary>
     <div id="ledger"></div>
   </details>
 
   <!-- ハンド履歴 -->
   <details class="panel">
-    <summary>🗂 ハンド履歴</summary>
+    <summary>ハンド履歴</summary>
     <div id="handHistory"></div>
   </details>
 
   <!-- ログ -->
   <details class="panel">
-    <summary>📜 ログ</summary>
+    <summary>ログ</summary>
     <div id="log"></div>
   </details>
 
@@ -214,7 +214,7 @@
 <!-- 招待モーダル -->
 <div id="inviteModal" class="hidden">
   <div class="im-box">
-    <div class="im-title">🔗 友達を招待</div>
+    <div class="im-title"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> 友達を招待</div>
     <div class="im-code"></div>
     <input id="inviteUrl" readonly>
     <div class="im-btns">

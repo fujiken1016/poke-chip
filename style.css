@@ -82,7 +82,7 @@ button {
   font: inherit; border: none; cursor: pointer; color: var(--text);
   background: linear-gradient(150deg, #223059, #1a2547);
   border: 1px solid var(--line);
-  padding: 10px 18px; font-weight: 800; border-radius: 999px;
+  padding: 10px 18px; font-weight: 700; border-radius: 999px;
   transition: filter .12s, transform .12s;
 }
 button:active { transform: scale(.96); filter: brightness(1.3); }
@@ -108,11 +108,9 @@ label { font-size: 13px; color: var(--dim); display: block; margin: 8px 0 4px; l
 /* ---------- ホーム（ネオン） ---------- */
 .home-inner { max-width: 430px; margin: 0 auto; padding: 40px 20px 60px; }
 h1 {
-  text-align: center; font-size: 40px; font-weight: 900; font-style: italic;
+  text-align: center; font-size: 40px; font-weight: 700; font-style: italic;
   letter-spacing: 2px; margin-bottom: 2px;
-  background: linear-gradient(100deg, var(--neon) 20%, #9be8ff 45%, var(--mag) 80%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 16px rgba(0, 229, 255, .5));
+  color: var(--neon);
 }
 h1 .logo-ja {
   display: block; font-size: 13px; letter-spacing: 8px; font-weight: 700; font-style: normal;
@@ -137,7 +135,7 @@ h1 .logo-ja {
 .rl-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px dashed #223b6f; }
 .rl-row:first-child { border-top: none; }
 .rl-info { flex: 1; min-width: 0; }
-.rl-title { font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rl-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rl-sub { font-size: 13px; color: var(--dim); }
 .rl-row button { flex: none; }
 .mode-select { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
@@ -160,26 +158,26 @@ header {
 }
 .hdr-left { min-width: 0; flex: 1; }
 .hdr-left > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.room-title { font-weight: 900; font-style: italic; font-size: 14px; letter-spacing: 1px; }
+.room-title { font-weight: 700; font-style: italic; font-size: 14px; letter-spacing: 1px; }
 .code {
-  font-weight: 900; font-style: italic; letter-spacing: 1px; font-size: 14px; color: var(--neon);
+  font-weight: 700; font-style: italic; letter-spacing: 1px; font-size: 14px; color: var(--neon);
   text-shadow: 0 0 12px rgba(0, 229, 255, .6);
 }
 .chip-label { font-size: 13px; color: var(--dim); margin-left: 6px; }
-.chip-label.myname { color: var(--gold); font-weight: 800; }
+.chip-label.myname { color: var(--gold); font-weight: 700; }
 #blinds { white-space: nowrap; }
 .hdr-right { flex: none; display: flex; gap: 6px; align-items: center; }
 
 #playersHead {
   display: flex; justify-content: space-between; align-items: center; padding: 8px 16px 0;
-  font-size: 13px; color: var(--dim); font-weight: 800; font-style: italic; letter-spacing: 2px;
+  font-size: 13px; color: var(--dim); font-weight: 700; font-style: italic; letter-spacing: 2px;
 }
 /* ディーラー用クイック「次のハンドを配る」バー（ヘッダー直下・全幅・フロー配置）。
    表示中は #table.qd 側でテーブル高さを縮めて総高さを保つ */
 #quickDeal {
   display: block; margin: 6px 14px 14px; width: calc(100% - 28px);
   padding: 8px 0; min-height: 44px; border-radius: 999px; border: none; cursor: pointer;
-  font-size: 13.5px; font-weight: 900; font-style: italic; letter-spacing: 2px;
+  font-size: 13.5px; font-weight: 700; font-style: italic; letter-spacing: 2px;
   background: linear-gradient(150deg, var(--green), #0da05f); color: #04240f;
   box-shadow: 0 0 14px rgba(43, 255, 158, .4);
   animation: qdPulse 2.2s ease-in-out infinite;
@@ -219,7 +217,7 @@ header {
 #felt::before {
   content: 'POKE CHIP'; position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
-  font-size: 20px; font-weight: 900; font-style: italic; letter-spacing: 6px;
+  font-size: 20px; font-weight: 700; font-style: italic; letter-spacing: 6px;
   color: rgba(255, 255, 255, .06); pointer-events: none;
   transform: translateY(64px);
 }
@@ -229,15 +227,15 @@ header {
   font-size: 12.5px; font-weight: 700; letter-spacing: 1px;
   color: rgba(255, 255, 255, .6);
 }
-#phaseLabel { font-size: 12.5px; color: var(--neon); letter-spacing: 3px; font-weight: 800; font-style: italic; text-transform: uppercase; opacity: .9; }
+#phaseLabel { font-size: 12.5px; color: var(--neon); letter-spacing: 0; font-weight: 700; font-style: italic; text-transform: uppercase; opacity: .9; }
 #potLine {
   font-size: 12px; color: var(--navy);
   background: #fff; border-radius: 999px; padding: 2px 12px; margin: 3px 0 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .4), 0 0 12px rgba(0, 229, 255, .25);
 }
-#potLine b { color: var(--navy); font-size: 16px; font-weight: 900; margin-left: 2px; }
+#potLine b { color: var(--navy); font-size: 16px; font-weight: 700; margin-left: 2px; }
 #inviteHint { margin-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-#inviteHint .ih-code { font-size: 13px; font-weight: 900; font-style: italic; letter-spacing: 2px; color: #fff; }
+#inviteHint .ih-code { font-size: 13px; font-weight: 700; font-style: italic; letter-spacing: 2px; color: #fff; }
 #seats { position: absolute; inset: 0; pointer-events: none; }
 #seats button, #seats .plate { pointer-events: auto; }
 
@@ -250,7 +248,7 @@ header {
 }
 .pcard .crank {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-weight: 900; font-size: 30px; padding-top: 4px;
+  font-weight: 700; font-size: 30px; padding-top: 4px;
 }
 .pcard .csuit { position: absolute; top: 3px; left: 5px; font-size: 12px; line-height: 1; opacity: .95; }
 .pcard.s-s { background: linear-gradient(170deg, #3b4353, #232a38); }
@@ -306,7 +304,7 @@ header {
 #board:has(.board-row) { flex-direction: column; align-items: center; gap: 2px; }
 .board-row { display: flex; align-items: center; gap: 3px; justify-content: center; opacity: .72; margin: 1px 0; }
 .board-row.active { opacity: 1; }
-.run-label { font-size: 11px; font-weight: 900; font-style: italic; color: rgba(255, 255, 255, .8); width: 32px; text-align: right; margin-right: 3px; letter-spacing: 1px; }
+.run-label { font-size: 11px; font-weight: 700; font-style: italic; color: rgba(255, 255, 255, .8); width: 32px; text-align: right; margin-right: 3px; letter-spacing: 1px; }
 #felt .board-row .pcard { width: 28px; height: 39px; border-radius: 4px; }
 #felt .board-row .pcard .crank { font-size: 17px; }
 #felt .board-row .pcard .csuit { font-size: 8px; }
@@ -392,27 +390,27 @@ header {
   0%, 100% { box-shadow: 0 0 6px rgba(0, 229, 255, .35); }
   50% { box-shadow: 0 0 18px rgba(0, 229, 255, .75); }
 }
-.plate .pnm { font-size: 10.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
-.plate .pstk { font-size: 13px; font-weight: 900; font-style: italic; color: var(--gold); line-height: 1.25; white-space: nowrap; }
-.plate .plmini { font-size: 10px; margin-left: 3px; font-weight: 800; }
+.plate .pnm { font-size: 10.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+.plate .pstk { font-size: 13px; font-weight: 700; font-style: italic; color: var(--gold); line-height: 1.25; white-space: nowrap; }
+.plate .plmini { font-size: 10px; margin-left: 3px; font-weight: 700; }
 .pl-plus { color: var(--green); }
 .pl-minus { color: var(--mag); }
 .plmini.pl-zero { color: #5a6ea6; }
 .eqv {
-  font-size: 11px; font-weight: 900; font-style: italic; color: #cfe3ec; line-height: 1.3;
+  font-size: 11px; font-weight: 700; font-style: italic; color: #cfe3ec; line-height: 1.3;
   background: rgba(0, 0, 0, .5); border-radius: 999px; margin-top: 2px;
 }
 .eqv.lead { color: var(--gold); }
 .handrank {
-  margin-top: 3px; font-size: 11px; font-weight: 800; white-space: nowrap;
+  margin-top: 3px; font-size: 11px; font-weight: 700; white-space: nowrap;
   background: rgba(0, 0, 0, .6); color: var(--green);
   border-radius: 999px; padding: 1px 10px; position: relative; z-index: 1;
   box-shadow: 0 0 8px rgba(43, 255, 158, .25);
 }
-.hand-rank { font-size: 13px; font-weight: 800; color: var(--green); }
+.hand-rank { font-size: 13px; font-weight: 700; color: var(--green); }
 .blindbadge {
   position: absolute; top: 24px; left: -11px; z-index: 2;
-  font-size: 11px; font-weight: 900; font-style: italic; padding: 1px 6px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; font-style: italic; padding: 1px 6px; border-radius: 999px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
 }
 .blindbadge.sb { background: var(--blue); color: #fff; }
@@ -422,7 +420,7 @@ header {
 .tseat:has(.tcards.mine) .tag { top: -92px; }
 .tseat .tag {
   position: absolute; top: -30px; left: 50%; transform: translateX(-50%); z-index: 7;
-  font-size: 11px; padding: 3px 12px; font-weight: 900; font-style: italic; letter-spacing: 1px;
+  font-size: 11px; padding: 3px 12px; font-weight: 700; font-style: italic; letter-spacing: 1px;
   border-radius: 999px; background: #3a4364; color: #cdd9f5; white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
   animation: tagpop .18s ease-out backwards;
@@ -441,7 +439,7 @@ header {
 /* どうする？吹き出し */
 .saybubble {
   position: absolute; top: -92px; left: 50%; transform: translateX(-50%); z-index: 7;
-  background: #fff; color: var(--navy); font-weight: 900; font-size: 13px;
+  background: #fff; color: var(--navy); font-weight: 700; font-size: 13px;
   padding: 5px 14px; border-radius: 16px; white-space: nowrap;
   box-shadow: 0 3px 10px rgba(0, 0, 0, .4), 0 0 14px rgba(0, 229, 255, .3);
   animation: tagpop .18s ease-out backwards;
@@ -466,7 +464,7 @@ header {
 /* ---------- ベットチップ・Dボタン ---------- */
 .bet-bubble {
   position: absolute; transform: translate(-50%, -50%);
-  font-size: 12px; font-weight: 900; color: var(--navy);
+  font-size: 12px; font-weight: 700; color: var(--navy);
   background: #fff; border-radius: 999px; padding: 2px 9px 2px 5px; white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0, 0, 0, .4), 0 0 10px rgba(0, 229, 255, .2);
   z-index: 1; /* 手札・プレートより後ろ */
@@ -482,7 +480,7 @@ header {
   position: absolute; transform: translate(-50%, -50%);
   width: 21px; height: 21px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 900; font-style: italic;
+  font-size: 12px; font-weight: 700; font-style: italic;
   background: radial-gradient(circle at 35% 30%, #ffe9a8, var(--gold));
   color: #6b4d00; box-shadow: 0 0 8px rgba(255, 201, 60, .7);
 }
@@ -502,7 +500,7 @@ header {
   margin: 4px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
   padding: 8px 14px; font-size: 14px;
 }
-.panel summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--dim); font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+.panel summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--dim); font-size: 13px; font-weight: 700; letter-spacing: 1px; }
 #log { font-size: 13px; color: var(--dim); max-height: 160px; overflow-y: auto; margin-top: 6px; }
 #log div { padding: 1px 0; border-bottom: 1px dashed #1e2c55; }
 .dealer-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 2px; }
@@ -517,21 +515,21 @@ header {
 .lg-row { display: grid; grid-template-columns: 1fr 70px 70px 70px; gap: 4px; padding: 3px 0; border-bottom: 1px dashed #1e2c55; text-align: right; }
 .lg-row .lg-nm { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lg-row.lg-head { color: var(--dim); font-size: 13px; }
-.lg-row.me .lg-nm { color: var(--neon); font-weight: 800; }
+.lg-row.me .lg-nm { color: var(--neon); font-weight: 700; }
 .lg-row.gone { opacity: .5; }
-.lg-row .pl-plus, .lg-row .pl-minus { font-weight: 800; font-style: italic; }
+.lg-row .pl-plus, .lg-row .pl-minus { font-weight: 700; font-style: italic; }
 .lg-note { color: var(--dim); font-size: 13px; padding-top: 4px; }
 
 #potAssign { border-color: var(--gold); }
 .pot-block { margin: 8px 0; }
-.pot-block .pot-title { font-weight: 800; color: var(--gold); margin-bottom: 4px; font-style: italic; }
+.pot-block .pot-title { font-weight: 700; color: var(--gold); margin-bottom: 4px; font-style: italic; }
 .pot-block .cand { display: flex; flex-wrap: wrap; gap: 6px; }
 .pot-block .cand button { font-size: 13px; }
 .pot-block .cand button.sel { background: linear-gradient(150deg, var(--gold), #cc8f16); color: #3a2c00; border: none; box-shadow: 0 0 10px rgba(255, 201, 60, .5); }
 .pot-block .give { margin-top: 6px; }
 
 #ritPanel { border-color: var(--mag); box-shadow: 0 0 16px rgba(255, 46, 126, .25); }
-.rit-title { font-weight: 900; font-style: italic; color: var(--mag); font-size: 15px; }
+.rit-title { font-weight: 700; font-style: italic; color: var(--mag); font-size: 15px; }
 .rit-note { font-size: 13px; color: var(--dim); margin: 2px 0 6px; }
 .rit-status { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--dim); margin-top: 6px; }
 .rit-status .done { color: var(--green); font-weight: 700; }
@@ -544,22 +542,21 @@ footer {
   background: linear-gradient(180deg, rgba(7, 11, 24, .96), rgba(10, 16, 36, .99));
   border-top: 1px solid var(--line);
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  backdrop-filter: blur(6px);
 }
 #myInfo { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 #myStackLine { font-size: 13px; color: var(--dim); letter-spacing: 1px; white-space: nowrap; flex: none; }
-#myStackLine b { color: #fff; font-size: 18px; font-weight: 900; font-style: italic; }
+#myStackLine b { color: #fff; font-size: 18px; font-weight: 700; font-style: italic; }
 .hand-rank { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #turnBanner {
-  text-align: center; color: var(--gold); font-weight: 900; font-style: italic; font-size: 16px;
-  letter-spacing: 3px; padding: 4px 0 0; text-transform: uppercase;
+  text-align: center; color: var(--gold); font-weight: 700; font-style: italic; font-size: 16px;
+  letter-spacing: 0; padding: 4px 0 0; text-transform: uppercase;
   text-shadow: 0 0 14px rgba(255, 201, 60, .7);
   animation: pulse 1s infinite;
 }
 @keyframes pulse { 50% { opacity: .45; } }
 #actions { display: flex; gap: 10px; margin-top: 8px; }
 .act {
-  flex: 1; padding: 15px 4px; font-weight: 900; font-size: 15px; letter-spacing: 1px;
+  flex: 1; padding: 15px 4px; font-weight: 700; font-size: 15px; letter-spacing: 1px;
   border: none; border-radius: 999px;
 }
 .act.fold { background: linear-gradient(150deg, #3d4666, #262e4a); color: #cdd9f5; }
@@ -584,7 +581,7 @@ footer {
 /* ハンド履歴 */
 #handHistory { margin-top: 6px; max-height: 220px; overflow-y: auto; }
 .hh-item { padding: 6px 0; border-bottom: 1px dashed #1e2c55; font-size: 13px; }
-.hh-head { font-weight: 800; color: var(--neon); font-style: italic; }
+.hh-head { font-weight: 700; color: var(--neon); font-style: italic; }
 .hh-board { color: var(--gold); font-weight: 700; margin-left: 6px; }
 .hh-hands { color: var(--dim); font-size: 13px; margin: 2px 0; }
 .hh-win { color: var(--text); }
@@ -596,18 +593,18 @@ footer {
 /* ---------- 招待モーダル ---------- */
 #inviteModal {
   position: fixed; inset: 0; z-index: 70;
-  background: rgba(4, 7, 18, .78); backdrop-filter: blur(3px);
+  background: rgba(4, 7, 18, .78);
   display: flex; align-items: center; justify-content: center; padding: 20px;
 }
 .im-box {
   width: 100%; max-width: 360px;
-  background: var(--panel); border: 1px solid var(--neon); border-radius: 20px;
+  background: var(--panel); border: 1px solid var(--neon); border-radius: 16px;
   box-shadow: 0 0 30px rgba(0, 229, 255, .3);
   padding: 18px; text-align: center;
 }
-.im-title { font-weight: 900; font-style: italic; font-size: 16px; letter-spacing: 1px; }
+.im-title { font-weight: 700; font-style: italic; font-size: 16px; letter-spacing: 1px; }
 .im-code {
-  font-size: 34px; font-weight: 900; font-style: italic; letter-spacing: 8px;
+  font-size: 34px; font-weight: 700; font-style: italic; letter-spacing: 8px;
   color: var(--gold); text-shadow: 0 0 16px rgba(255, 201, 60, .6); margin: 6px 0 10px;
 }
 #inviteUrl { font-size: 13px; text-align: center; }
@@ -623,8 +620,8 @@ footer {
   width: 120%; padding: 12px 0; text-align: center; transform: skew(-12deg);
   animation: cutin .85s cubic-bezier(.16, .8, .24, 1) forwards;
 }
-.cutin-name { display: block; font-size: 13px; font-weight: 800; letter-spacing: 2px; opacity: .85; }
-.cutin-text { display: block; font-size: 30px; font-weight: 900; font-style: italic; letter-spacing: 5px; line-height: 1.15; text-transform: uppercase; }
+.cutin-name { display: block; font-size: 13px; font-weight: 700; letter-spacing: 2px; opacity: .85; }
+.cutin-text { display: block; font-size: 30px; font-weight: 700; font-style: italic; letter-spacing: 0; line-height: 1.15; text-transform: uppercase; }
 @keyframes cutin {
   0% { transform: skew(-12deg) translateX(-115%); }
   20% { transform: skew(-12deg) translateX(0); }
@@ -668,3 +665,8 @@ footer {
 .howto-list b { display: block; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
 .howto-list span { display: block; font-size: 14px; line-height: 1.6; color: var(--text); word-break: auto-phrase; }
 .howto-note { font-size: 14px; color: var(--dim); text-align: center; margin-top: 8px; }
+
+/* ---------- 線アイコン（絵文字の置き換え・J912） ---------- */
+.ic { display: inline-block; vertical-align: -4px; flex: none; }
+button .ic { vertical-align: middle; }
+.pot-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); vertical-align: -2px; }
