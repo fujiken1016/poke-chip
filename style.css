@@ -693,3 +693,42 @@ button .ic { vertical-align: middle; }
   .cutin-band { animation: none !important; transform: skew(-12deg); }
   .rl-skel { animation: none !important; }
 }
+
+/* J935 (K86 スマホ起点・ホーム画面のみ): 本文16px・注記も14px以上・標的48px・組版（孤立文字防止）。テーブル画面（#table）は触らない */
+#home .home-inner { font-size: 16px; }
+#home label { font-size: 14px; letter-spacing: 0; word-break: auto-phrase; }
+#home .err { font-size: 14px; }
+#home h1 .logo-ja { font-size: 14px; }
+#home .tagline { font-size: 14px; word-break: auto-phrase; text-wrap: balance; }
+#home .card-box h2 { font-size: 20px; line-height: 1.4; margin-bottom: 12px; font-style: normal; letter-spacing: .5px; word-break: auto-phrase; text-wrap: balance; }
+#home .rl-empty, #home .rl-sub { font-size: 14px; word-break: auto-phrase; text-wrap: balance; }
+#home .mode-opt small { font-size: 14px; line-height: 1.5; word-break: auto-phrase; text-wrap: balance; }
+#home .mode-opt b { font-size: 16px; }
+#home .mode-opt { min-height: 48px; }
+#home .spec-check { font-size: 14px; min-height: 48px; line-height: 1.5; word-break: auto-phrase; text-wrap: pretty; }
+#home .home-note { font-size: 14px; word-break: auto-phrase; text-wrap: pretty; }
+#home .home-links { margin: 16px 0 10px; }
+/* 入力欄・小ボタンの高さを48pxに */
+#home input[type="text"], #home input[type="number"], #home input:not([type]) { min-height: 48px; }
+#home button.small { min-height: 48px; }
+/* 2列にして、ラベルが2文字だけ折り返さないようにする（3列だと1列94px） */
+#home .row.three { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: end; }
+#home .row.three > div:nth-child(3) { grid-column: 1 / -1; }
+/* チェック・ラジオ：見た目22〜24pxのまま、当たり判定を48x48に（負のマージンで配置は変えない） */
+#home .spec-check input[type="checkbox"], #home .mode-opt input[type="radio"] {
+  -webkit-appearance: none; appearance: none; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 0;
+  background: transparent center / 24px 24px no-repeat; box-shadow: none;
+}
+#home .spec-check input[type="checkbox"] { margin: -13px -12px -13px -12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='none' stroke='%237f92c0' stroke-width='2'/%3E%3C/svg%3E"); }
+#home .spec-check input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%2300e5ff'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 8.8' fill='none' stroke='%23032030' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+#home .mode-opt input[type="radio"] { margin: -13px -12px -11px -12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%237f92c0' stroke-width='2'/%3E%3C/svg%3E"); }
+#home .mode-opt input[type="radio"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%2300e5ff' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%2300e5ff'/%3E%3C/svg%3E"); }
+#home .spec-check input:focus-visible, #home .mode-opt input:focus-visible { outline: 2px solid var(--neon); outline-offset: -8px; border-radius: 12px; box-shadow: none; }
+#home .howto-list b, #home .mode-opt b { word-break: auto-phrase; text-wrap: balance; }
+#home .row.three label { text-wrap: balance; }
+#home button.primary { background: var(--neon); }
+@media (max-width: 360px) { #home .howto-list li { grid-template-columns: 96px 1fr; } #home .howto-list img { width: 96px; height: 72px; } #home .howto-list b { font-size: 15px; } }
