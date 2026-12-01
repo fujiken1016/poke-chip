@@ -16,12 +16,20 @@
  * 送るイベント（3サイトで名前を揃えてある＝月次で横に並べて読める）：
  *   kindle_click { book, from_page, slot }
  *   note_click   { note_id, product, from_page, slot }
- *   aff_click    { network, item_id, from_page, slot }   network = a8 | rakuten | vc | gumroad
+ *   aff_click    { network, item_id, from_page, slot }   network = a8 | rakuten | vc | gumroad | moshimo
  *
  * slot＝リンク（またはその祖先）の `data-aff` 属性。どの枠から踏まれたかを分解するため。
  * 例：RAKUTEN_HOGEN_* / RAKUTEN_BJ_BOOK1 / A8_YOTSUYA / VC_LEC。属性が無ければ空文字。
  * 🔑 方言ラボの 9/27「楽天書籍リンク4週判定」は slot 別のクリック数が判定材料なので、
  *    この項目を落とすと判定できなくなる（2026-09-02 に共通版へ寄せた際の必須要件）。
+ *
+ * 2026-12-01 もしも（af.moshimo.com）の分岐を追加（J1124）。それまで共通版には分岐が無く、宅建GYM の
+ *   /blog/takken-goukakugo ・ /blog/takken-jitsumu-koushu-hikaku の2記事だけがインラインで送っていた
+ *   （他サイトにもしもを置いても GA4 に出ない穴だった）。
+ *   network=moshimo・item_id=p_id（例 2380＝宅建Jobエージェント。宅建GYM の2記事が
+ *   それまでインラインで送っていた {network:"moshimo", item_id:"2380"} と同一形＝系列を割らない）。
+ *   ⚠️ 二重計上を避けるため、その2記事のインライン送信スクリプトは同日に削除した。他の分岐は不変。
+ *   経緯＝ 副業/affiliate_ctr/baseline_2026-12-01.md・memory/analytics_snapshot.md「2026-12-01 oc.js にもしも分岐」
  *
  * 🔴 このファイルにAdSenseコードを足さないこと（shoubu-lab 系は隔離ドメイン）。
  * 注意：gtag 未ロード（広告ブロッカー等）でも例外を投げない。UIを壊さないこと優先。
@@ -158,6 +166,20 @@
           });
           return;
         }
+      }
+
+      /* もしも。2026-12-01 追加。href は //af.moshimo.com/af/c/click?a_id=..&p_id=..&pc_id=..&pl_id=..
+         （i.moshimo.com は表示計測の img なので拾わない＝af. で始まるものだけ）。
+         item_id は p_id（提携プログラムのID）。素材（pl_id）の区別は slot（data-aff）で行う。 */
+      if (href.indexOf("af.moshimo.com") > -1) {
+        var mp = href.match(/[?&](?:amp;)?p_id=(\d+)/);
+        send("aff_click", {
+          network: "moshimo",
+          item_id: mp ? mp[1] : "unknown",
+          from_page: from,
+          slot: slot
+        });
+        return;
       }
 
       /* バリューコマース。ck. が離脱クリック用、ad. は表示計測の img なので拾わない */
