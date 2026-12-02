@@ -732,3 +732,12 @@ button .ic { vertical-align: middle; }
 #home .row.three label { text-wrap: balance; }
 #home button.primary { background: var(--neon); }
 @media (max-width: 360px) { #home .howto-list li { grid-template-columns: 96px 1fr; } #home .howto-list img { width: 96px; height: 72px; } #home .howto-list b { font-size: 15px; } }
+
+/* J1176 並べ比較（K96・2026-12-02）: ホーム画面のみ。①面取り(clip-path)で欠けていた枠線を、遊び方カードと同じ丸角16pxに統一 ②ヒーロー下の間隔8→16px ③空のエラー欄が作る約33pxの余白を消す ④フッターの「・」が行頭/行末にぶら下がるのを区切りなしの2段組に ⑤型番「2-7」「2.5bb」を途中で割らない */
+#home .card-box { clip-path: none; border-radius: 16px; overflow: hidden; }
+#home .home-hero { margin-bottom: 16px; }
+#home .err:empty { display: none; }
+#home .nb { white-space: nowrap; }
+#home .home-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; line-height: 1.5; }
+#home .home-copy { text-align: center; font-size: 14px; color: #98a6cf; margin: 0 0 10px; }
+#home .mode-opt { margin: 0; }  /* label の既定 margin(8px 0 4px) が効いて、ラジオカード間が20pxに開いていた→gap 8pxだけに */
