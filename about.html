@@ -27,7 +27,9 @@
   a { color: #7fdcff; }
   table { border-collapse: collapse; width: 100%; margin-top: 8px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #23305c; vertical-align: top; }
-  th { width: 34%; color: #9fadd6; font-weight: 600; white-space: nowrap; }
+  th { width: 1%; color: #9fadd6; font-weight: 600; white-space: nowrap; }
+  /* J1255 並べ比較(K96): 項目名の列を内容幅に（値の列 215→231px）／メール行は値が48pxの標的で中央に出るので項目名も中央（上にずれて見えた） */
+  tr:has(a[href^="mailto"]) > th { vertical-align: middle; }
   .foot { margin-top: 36px; border-top: 1px solid #23305c; padding-top: 8px; }
   .foot a { display: inline-flex; align-items: center; min-height: 48px; font-size: 14px; margin-right: 18px; }
   /* 2026-09-14: 日本語は文節でだけ折る（design_guidelines §3-B）。
