@@ -1341,9 +1341,10 @@ const server = http.createServer(async (req, res) => {
       const name = String(b.name || '').trim().slice(0, 12);
       if (!name) return json(res, 400, { error: '名前を入力してください' });
       const mode = b.mode === 'full' ? 'full' : 'chip';
-      const sb = Math.max(1, Math.floor(Number(b.sb) || 50));
-      const bb = Math.max(sb, Math.floor(Number(b.bb) || 100));
-      const stack = Math.max(bb, Math.floor(Number(b.stack) || 10000));
+      // J1605: 極端に大きい値で画面の桁があふれないよう上限を置く（SB/BB は1千万・初期スタックは10億まで）
+      const sb = Math.min(10000000, Math.max(1, Math.floor(Number(b.sb) || 50)));
+      const bb = Math.min(10000000, Math.max(sb, Math.floor(Number(b.bb) || 100)));
+      const stack = Math.min(1000000000, Math.max(bb, Math.floor(Number(b.stack) || 10000)));
       const title = String(b.title || '').trim().slice(0, 20) || `${name}の卓`;
       const turnSec = (b.turnSec != null && String(b.turnSec).trim() !== '')
         ? Math.min(300, Math.max(5, Math.floor(Number(b.turnSec)) || 20))

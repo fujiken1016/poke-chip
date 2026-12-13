@@ -1104,7 +1104,18 @@ function renderPotAssign(v, you) {
 }
 
 // ---------- ホーム操作 ----------
+// ニックネームが空のまま押されたら、画面の上にある入力欄へ戻して知らせる（J1605：ルーム作成は画面の下にあり、エラー文だけでは欄が見えなかった）
+function needName(errId) {
+  if ($('name').value.trim()) return false;
+  showErr(errId, '上のニックネームを入力してください');
+  const n = $('name');
+  n.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  n.focus({ preventScroll: true });
+  if (window.fx) window.fx.shake(n);
+  return true;
+}
 $('btnCreate').onclick = async () => {
+  if (needName('createErr')) return;
   try {
     const j = await api('/api/create', {
       name: $('name').value,
@@ -1130,7 +1141,7 @@ $('btnJoin').onclick = async () => {
   const spectate = $('specChk').checked;
   const code = extractCode($('joinCode').value);
   if (!code) return showErr('joinErr', 'ルームコード（4文字）か招待URLを入力してください');
-  if (!$('name').value.trim()) return showErr('joinErr', '上のニックネームを入力してください');
+  if (needName('joinErr')) return;
   if (!spectate && !$('joinStack').value.trim()) return showErr('joinErr', 'バイイン（持ち点）を入力してください');
   try {
     const j = await api('/api/join', { name: $('name').value, code, stack: $('joinStack').value, spectate });
