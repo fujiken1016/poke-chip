@@ -741,3 +741,6 @@ button .ic { vertical-align: middle; }
 #home .home-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; line-height: 1.5; }
 #home .home-copy { text-align: center; font-size: 14px; color: #98a6cf; margin: 0 0 10px; }
 #home .mode-opt { margin: 0; }  /* label の既定 margin(8px 0 4px) が効いて、ラジオカード間が20pxに開いていた→gap 8pxだけに */
+/* J1766 並べ比較(K96): 金銭価値なしの注記が13px/淡色だった→14px・リンクと同色。14px日本語の副テキスト行間 1.5→1.65（PokerNow/Zoom 参加の本文は16px・行間1.5〜1.7） */
+#home .home-note { font-size: 14px; color: #98a6cf; line-height: 1.75; }
+#home .mode-opt small, #home .spec-check { line-height: 1.65; }
