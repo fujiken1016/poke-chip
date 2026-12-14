@@ -744,3 +744,16 @@ button .ic { vertical-align: middle; }
 /* J1766 並べ比較(K96): 金銭価値なしの注記が13px/淡色だった→14px・リンクと同色。14px日本語の副テキスト行間 1.5→1.65（PokerNow/Zoom 参加の本文は16px・行間1.5〜1.7） */
 #home .home-note { font-size: 14px; color: #98a6cf; line-height: 1.75; }
 #home .mode-opt small, #home .spec-check { line-height: 1.65; }
+
+/* J-週次デザイン 2026-12-14: 特長チップ＋ジャンプCTA（PokerNow/Jackbox 型） */
+.home-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 14px;padding:0}
+.home-chips li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;line-height:1.6;border-radius:999px;background:rgba(0,229,255,.12);color:var(--text);font-size:14px;font-weight:700}
+.home-chips svg{color:var(--green);flex:none}
+.home-cta{display:flex;gap:10px;margin:0 0 16px}
+.home-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none}
+.home-cta .cta-main{background:var(--neon);color:#04121c;box-shadow:0 4px 0 #0097a8}
+.home-cta .cta-main:active{transform:translateY(3px);box-shadow:0 1px 0 #0097a8}
+.home-cta .cta-sub{background:rgba(255,255,255,.08);color:var(--text);box-shadow:inset 0 0 0 2px var(--line)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-cta .cta-main:active{transform:none}}
+#boxJoin,#boxCreate{scroll-margin-top:12px}
