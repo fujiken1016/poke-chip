@@ -757,3 +757,20 @@ button .ic { vertical-align: middle; }
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-cta .cta-main:active{transform:none}}
 #boxJoin,#boxCreate{scroll-margin-top:12px}
+
+/* J2041: 375px でヘッダーの参加者名が「テス…」と切れる→アイコンボタンを44pxに詰め、卓中央と重複するブラインド表示は隠す */
+@media (max-width: 430px) {
+  header .hdr-right { gap: 4px; }
+  header #btnInvite, header #btnBgm, header #btnMute { width: 44px; padding: 0; }
+  header #btnLeave { padding: 5px 10px; }
+  header #blinds { display: none; }
+}
+@media (max-width: 430px) {
+  #table > header { padding-left: 8px; padding-right: 8px; gap: 4px; }
+  header .code { letter-spacing: 0; }
+  header .chip-label.myname { margin-left: 2px; }
+}
+@media (max-width: 430px) {
+  header #modeLabel { display: none; }
+  header .chip-label.myname { margin-left: 4px; }
+}
