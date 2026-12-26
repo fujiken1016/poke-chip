@@ -301,6 +301,8 @@ header {
 #felt .cards { gap: 5px; }
 #felt .cards .pcard { width: 40px; height: 56px; }
 #felt .cards .pcard .crank { font-size: 26px; }
+/* J2063d: 375px で場札(40px×5)が両脇のプレートに2〜3px食い込むため、狭い幅だけ36pxに（先頭の media の34pxは後ろの40px指定に負けて死んでいた） */
+@media (max-width: 380px) { .slot { width: 36px; height: 50px; } #felt .cards .pcard { width: 36px; height: 50px; } #felt .cards .pcard .crank { font-size: 23px; } }
 #board:has(.board-row) { flex-direction: column; align-items: center; gap: 2px; }
 .board-row { display: flex; align-items: center; gap: 3px; justify-content: center; opacity: .72; margin: 1px 0; }
 .board-row.active { opacity: 1; }
