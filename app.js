@@ -709,6 +709,13 @@ function render() {
       say.className = 'saybubble';
       say.textContent = p.you ? 'あなたの番！' : 'どうする…？';
       seat.appendChild(say);
+      // 画面端の席：吹き出しが見切れないよう内側へ寄せ、しっぽは席の中心に残す（J2063）
+      const fit = () => {
+        const r = say.getBoundingClientRect(), W = document.documentElement.clientWidth;
+        const d = r.right > W - 6 ? (W - 6) - r.right : (r.left < 6 ? 6 - r.left : 0);
+        if (d) { say.style.marginLeft = d + 'px'; say.style.setProperty('--tail', (-d) + 'px'); }
+      };
+      say.addEventListener('animationend', fit, { once: true });
     } else if (p.sitout) {
       seat.appendChild(tag('離席'));
     } else if (p.mucked) {
